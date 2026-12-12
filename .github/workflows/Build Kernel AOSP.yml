@@ -392,10 +392,6 @@ jobs:
           wait
 
           if [ "${{ github.event.inputs.SUSFS }}" == "true" ]; then
-            # Pin susfs to the last good commit before the 2026-09-12
-            # SUS_KSTAT/SUS_MOUNT refactor (which broke this 6.6 tree).
-            git -C susfs4ksu fetch --depth=1 origin 3f0b811b2e105afd8dc858cd71389090e01f404b
-            git -C susfs4ksu checkout -q FETCH_HEAD
             cp susfs4ksu/kernel_patches/50_add_susfs_in_gki-android15-6.6.patch ./common/
             cp susfs4ksu/kernel_patches/fs/* ./common/fs/
             cp susfs4ksu/kernel_patches/include/linux/* ./common/include/linux/
